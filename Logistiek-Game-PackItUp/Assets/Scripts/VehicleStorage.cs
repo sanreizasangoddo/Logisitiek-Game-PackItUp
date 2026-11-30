@@ -19,12 +19,21 @@ public class VehicleStorage : MonoBehaviour
         UpdateStorageUI();
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            AddProduct("TestProduct");
+        }
+    }
+
     // Product toevoegen aan het voertuig
     public bool AddProduct(string productName)
     {
         // Controleer of er nog ruimte beschikbaar is
         if (_products.Count >= _maxCapacity)
         {
+            _storageText.color = Color.red;
             Debug.Log("Het voertuig zit vol!");
             return false;
         }
@@ -71,8 +80,7 @@ public class VehicleStorage : MonoBehaviour
     {
         if (_storageText != null)
         {
-            _storageText.text = "Opslag: "
-                + _products.Count + " / " + _maxCapacity;
+            _storageText.text = "Opslag: " + _products.Count + " / " + _maxCapacity;
         }
     }
 
