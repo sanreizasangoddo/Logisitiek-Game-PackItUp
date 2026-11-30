@@ -1,7 +1,8 @@
 
+using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class VehicleStorage : MonoBehaviour
 {
@@ -33,7 +34,7 @@ public class VehicleStorage : MonoBehaviour
         // Controleer of er nog ruimte beschikbaar is
         if (_products.Count >= _maxCapacity)
         {
-            _storageText.color = Color.red;
+            StartCoroutine(ShowStorageFull());
             Debug.Log("Het voertuig zit vol!");
             return false;
         }
@@ -80,8 +81,19 @@ public class VehicleStorage : MonoBehaviour
     {
         if (_storageText != null)
         {
+            _storageText.color = Color.white;
             _storageText.text = "Opslag: " + _products.Count + " / " + _maxCapacity;
         }
+    }
+
+    private IEnumerator ShowStorageFull()
+    {
+        _storageText.color = Color.red;
+        _storageText.text = "Opslag: VOL!";
+
+        yield return new WaitForSeconds(1f);
+
+        UpdateStorageUI();
     }
 
     // Huidige opslagcapaciteit opvragen
