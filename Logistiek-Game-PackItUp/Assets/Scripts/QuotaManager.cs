@@ -1,6 +1,6 @@
+
 using UnityEngine;
 using TMPro;
-using UnityEngine.SceneManagement;
 
 public class QuotaManager : MonoBehaviour
 {
@@ -8,9 +8,11 @@ public class QuotaManager : MonoBehaviour
 
     [Header("Quota")]
     [SerializeField] private int _quota = 500;
+    private int _earnedMoney = 0;
 
     [Header("UI")]
     [SerializeField] private TMP_Text _quotaText;
+    [SerializeField] private GameObject _winPanel;
 
     private bool _quotaReached = false;
 
@@ -21,35 +23,52 @@ public class QuotaManager : MonoBehaviour
 
     private void Start()
     {
+        // Verberg het win-scherm bij het starten
+        _winPanel.SetActive(false);
+
         UpdateQuotaUI();
     }
 
+    private void Update()
+    {
+        // TEST: Druk op P om 50 dollar te verdienen
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            MoneyManager.Main.AddMoney(50);
+        }
+    }
+
+    // Quota voortgang verhogen
     public void AddQuotaProgress(int amount)
     {
-        int currentMoney = MoneyManager.Main.GetMoney();
+        if (_quotaReached)
+            return;
 
-        if (currentMoney >= _quota)
+        _earnedMoney += amount;
+
+        if (_earnedMoney >= _quota)
         {
+            _earnedMoney = _quota;
             CompleteQuota();
         }
-        else
+
+        UpdateQuotaUI();
+    }
+
+    // Quota tekst bijwerken
+    private void UpdateQuotaUI()
+    {
+        if (_quotaText != null)
         {
-            UpdateQuotaUI();
+            _quotaText.text = "$" + _earnedMoney + " / $" + _quota;
         }
     }
 
-    private void UpdateQuotaUI()
-    {
-        _quotaText.text = "$" + MoneyManager.Main.GetMoney() + " / $" + _quota;
-    }
-
+    // Win-scherm openen
     private void CompleteQuota()
     {
         _quotaReached = true;
-        SceneManager.LoadScene("WinScene");
 
-        _quotaText.text = "QUOTA COMPLETED!";
-
-        Debug.Log("Quota bereikt!");
+        _winPanel.SetActive(true);
     }
 }
