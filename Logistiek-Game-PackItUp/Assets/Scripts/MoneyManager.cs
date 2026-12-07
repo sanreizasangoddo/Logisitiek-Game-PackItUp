@@ -26,9 +26,11 @@ public class MoneyManager : MonoBehaviour
     public void AddMoney(int amount)
     {
         _money += amount;
+
         UpdateMoneyUI();
 
-        Debug.Log("Je hebt geld verdiend! Nieuw saldo: " + _money);
+        // Update de quota voortgang
+        QuotaManager.Main.AddQuotaProgress(amount);
     }
 
     // Geld uitgeven aan bijvoorbeeld upgrades
