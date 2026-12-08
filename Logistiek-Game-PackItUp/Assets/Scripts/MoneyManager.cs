@@ -6,18 +6,30 @@ public class MoneyManager : MonoBehaviour
     // Zorgt ervoor dat andere scripts de MoneyManager kunnen gebruiken
     public static MoneyManager Main;
 
-    [Header("Geld")]
+    [Header("Money")]
     [SerializeField] private int _money = 0;
+
+    [Header("UI")]
+    [SerializeField] private TMP_Text _moneyText;
 
     private void Awake()
     {
         Main = this;
     }
 
+    private void UpdateMoneyUI()
+    {
+        if (_moneyText != null)
+        {
+            _moneyText.text = "$ " + _money;
+        }
+    }
+
     // Geld toevoegen aan het saldo
     public void AddMoney(int amount)
     {
         _money += amount;
+        UpdateMoneyUI();
 
         // Update de quota voortgang
         QuotaManager.Main.AddQuotaProgress(amount);
@@ -29,6 +41,7 @@ public class MoneyManager : MonoBehaviour
         if (_money >= amount)
         {
             _money -= amount;
+            UpdateMoneyUI();
 
             return true;
         }
