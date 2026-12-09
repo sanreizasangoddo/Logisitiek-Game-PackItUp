@@ -7,7 +7,7 @@ using UnityEngine;
 public class VehicleStorage : MonoBehaviour
 {
     [Header("Opslagcapaciteit")]
-    [SerializeField] private int _maxCapacity = 5;
+    [SerializeField] private int _maxCapacity = 1;
 
     // Houdt bij welke producten in het voertuig zitten
     private List<string> _products = new List<string>();
