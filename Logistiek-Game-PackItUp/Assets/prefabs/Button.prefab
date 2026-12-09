@@ -241,7 +241,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 0, g: 0, b: 0, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -284,10 +284,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9637a1a250daa5448a016f1870422b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Upgrades: 0
-  Text: {fileID: 5260043104088513113}
+  _upgrades: 0
+  _text: {fileID: 0}
   Button1: {fileID: 7510305461742700019}
-  MaxUpgrade: 5
+  _maxUpgrade: 5
 --- !u!1 &6727064901179127881
 GameObject:
   m_ObjectHideFlags: 0
