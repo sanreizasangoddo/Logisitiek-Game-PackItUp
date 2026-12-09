@@ -201,7 +201,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Flight:'
+  m_text: 'Yeah:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -556,7 +556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9637a1a250daa5448a016f1870422b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Upgrades: 0
-  Text: {fileID: 8848928736482752952}
+  _upgrades: 0
+  _text: {fileID: 0}
   Button1: {fileID: 2950392159835262828}
-  MaxUpgrade: 1
+  _maxUpgrade: 5

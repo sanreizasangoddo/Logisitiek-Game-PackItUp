@@ -284,10 +284,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9637a1a250daa5448a016f1870422b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Upgrades: 0
-  Text: {fileID: 183773888544152177}
+  _upgrades: 0
+  _text: {fileID: 0}
   Button1: {fileID: 6973793389773886831}
-  MaxUpgrade: 5
+  _maxUpgrade: 5
 --- !u!1 &3943760112645956492
 GameObject:
   m_ObjectHideFlags: 0
