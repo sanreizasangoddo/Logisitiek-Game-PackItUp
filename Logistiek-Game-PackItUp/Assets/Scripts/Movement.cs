@@ -3,39 +3,21 @@ using UnityEngine;
 public class Movement : MonoBehaviour
 {
     float _speed = 6.7f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    float _turnSpeed = 100f;
 
-    // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.W))
+        // Get input
+        float moveInput = Input.GetAxis("Vertical");
+        float turnInput = Input.GetAxis("Horizontal");
+
+        // Move forward or backward
+        transform.position += transform.forward * moveInput * _speed * Time.deltaTime;
+
+        // Turn left or right
+        if (moveInput != 0)
         {
-            transform.rotation = Quaternion.Euler(0, 0, 0);
-            transform.position += transform.forward * _speed * Time.deltaTime;
+            transform.Rotate(0, turnInput * _turnSpeed * Time.deltaTime, 0);
         }
-
-        if (Input.GetKey(KeyCode.A))
-        {
-            transform.rotation = Quaternion.Euler(0, 270, 0);
-            transform.position += transform.forward * _speed * Time.deltaTime;
-        }
-
-        if (Input.GetKey(KeyCode.S))
-        {
-            transform.rotation = Quaternion.Euler(0, 180, 0);
-            transform.position += transform.forward * _speed * Time.deltaTime;
-        }
-
-        if (Input.GetKey(KeyCode.D))
-        {
-            transform.rotation = Quaternion.Euler(0, 90, 0);
-            transform.position += transform.forward * _speed * Time.deltaTime;
-        }
-
-
     }
 }
