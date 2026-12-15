@@ -285,7 +285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _upgrades: 0
-  _text: {fileID: 0}
+  _text: {fileID: 5260043104088513113}
   Button1: {fileID: 7510305461742700019}
   _maxUpgrade: 5
 --- !u!1 &6727064901179127881
