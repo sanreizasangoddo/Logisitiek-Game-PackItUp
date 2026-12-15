@@ -7,11 +7,16 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
-        // Get input
+
+
+        Vector3 position = new Vector3(0, 0, 0);
+        transform.position += (new Vector3(0, 0, 0));
+
+        // groovin
         float moveInput = Input.GetAxis("Vertical");
         float turnInput = Input.GetAxis("Horizontal");
 
-        // Move forward or backward
+        // go or og (go backwards haha get it)
         transform.position += transform.forward * moveInput * _speed * Time.deltaTime;
 
         // Turn left or right
