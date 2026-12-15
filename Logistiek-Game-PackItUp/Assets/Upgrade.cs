@@ -17,7 +17,7 @@ public class Upgrade : MonoBehaviour
     void Update()
     {
         
-        _text.text = _upgrades.ToString() + "x";
+        _text.text = _upgrades.ToString() + "/5";
         if(_upgrades == _maxUpgrade)
         {
             Button1.interactable = false;

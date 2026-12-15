@@ -1227,6 +1227,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 279056589}
     m_Modifications:
+    - target: {fileID: 359927001002202415, guid: da31a2b71e28da14fbaafbe7c0bb93bb, type: 3}
+      propertyPath: m_text
+      value: 1/5
+      objectReference: {fileID: 0}
+    - target: {fileID: 756485923583848562, guid: da31a2b71e28da14fbaafbe7c0bb93bb, type: 3}
+      propertyPath: m_text
+      value: 1/5
+      objectReference: {fileID: 0}
     - target: {fileID: 783554218075496270, guid: da31a2b71e28da14fbaafbe7c0bb93bb, type: 3}
       propertyPath: location1
       value: 
@@ -1238,6 +1246,10 @@ PrefabInstance:
     - target: {fileID: 4806500501567116997, guid: da31a2b71e28da14fbaafbe7c0bb93bb, type: 3}
       propertyPath: m_Name
       value: Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5092652736150916837, guid: da31a2b71e28da14fbaafbe7c0bb93bb, type: 3}
+      propertyPath: m_text
+      value: 1/5
       objectReference: {fileID: 0}
     - target: {fileID: 7401022705234139697, guid: da31a2b71e28da14fbaafbe7c0bb93bb, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
