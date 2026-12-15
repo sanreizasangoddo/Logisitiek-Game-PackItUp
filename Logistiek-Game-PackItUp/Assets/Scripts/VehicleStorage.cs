@@ -71,8 +71,6 @@ public class VehicleStorage : MonoBehaviour
     {
         _maxCapacity += extraCapacity;
 
-        Debug.Log("Nieuwe opslagcapaciteit: " + _maxCapacity);
-
         UpdateStorageUI();
     }
 
